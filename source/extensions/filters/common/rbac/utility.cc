@@ -7,6 +7,7 @@
 #include "absl/container/inlined_vector.h"
 #include "absl/strings/str_join.h"
 #include "absl/strings/str_replace.h"
+#include "absl/strings/string_view.h"
 #include "absl/strings/strip.h"
 
 namespace Envoy {
@@ -15,7 +16,7 @@ namespace Filters {
 namespace Common {
 namespace RBAC {
 
-static absl::Status validateFail(const std::string& header) {
+static absl::Status validateFail(absl::string_view header) {
   return absl::InvalidArgumentError(fmt::format(
       "Found header({}) rule. HTTP header rules are unsupported in network filters.", header));
 }

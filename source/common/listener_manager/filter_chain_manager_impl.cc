@@ -1266,7 +1266,7 @@ void FcdsSharedFilterChainManager::removeLocalFilterChain(absl::string_view filt
   state.warming_filter_chain_ = nullptr;
   state.api_->remove();
   // The removal readied the listeners that waited, and the later ones wait for the next update.
-  state.api_ = std::make_unique<FcdsApiImpl>(std::string(filter_chain_name), *this);
+  state.api_ = std::make_unique<FcdsApiImpl>(filter_chain_name, *this);
 }
 
 absl::Status FcdsSharedFilterChainManager::onFilterChainUpdated(const FilterChainProto& proto) {

@@ -22,6 +22,8 @@
 #include "source/common/init/target_impl.h"
 #include "source/server/transport_socket_config_impl.h"
 
+#include "absl/strings/string_view.h"
+
 namespace Envoy {
 namespace Server {
 
@@ -90,11 +92,11 @@ using FcdsApiPtr = std::unique_ptr<FcdsApi>;
 class FcdsApiImpl : public FcdsApi, Logger::Loggable<Logger::Id::upstream> {
 public:
   FcdsApiImpl(const envoy::config::core::v3::ConfigSource& fcds_config,
-              const std::string& filter_chain_name, FilterChainUpdateCallbacks& callbacks,
+              absl::string_view filter_chain_name, FilterChainUpdateCallbacks& callbacks,
               Upstream::ClusterManager& cm, Stats::Scope& scope,
               const Config::ResourceTypeHelper<FilterChainProto>& resource_type_helper,
               absl::Status& creation_status);
-  FcdsApiImpl(const std::string& filter_chain_name, FilterChainUpdateCallbacks& callbacks);
+  FcdsApiImpl(absl::string_view filter_chain_name, FilterChainUpdateCallbacks& callbacks);
   ~FcdsApiImpl() override;
 
   // FcdsApi

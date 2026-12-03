@@ -11,9 +11,8 @@ namespace Envoy {
 namespace Server {
 
 FcdsApiImpl::FcdsApiImpl(const envoy::config::core::v3::ConfigSource& fcds_config,
-                         const std::string& filter_chain_name,
-                         FilterChainUpdateCallbacks& callbacks, Upstream::ClusterManager& cm,
-                         Stats::Scope& scope,
+                         absl::string_view filter_chain_name, FilterChainUpdateCallbacks& callbacks,
+                         Upstream::ClusterManager& cm, Stats::Scope& scope,
                          const Config::ResourceTypeHelper<FilterChainProto>& resource_type_helper,
                          absl::Status& creation_status)
     : filter_chain_name_(filter_chain_name), callbacks_(callbacks),
@@ -27,8 +26,7 @@ FcdsApiImpl::FcdsApiImpl(const envoy::config::core::v3::ConfigSource& fcds_confi
   subscription_ = std::move(subscription_or_error).value();
 }
 
-FcdsApiImpl::FcdsApiImpl(const std::string& filter_chain_name,
-                         FilterChainUpdateCallbacks& callbacks)
+FcdsApiImpl::FcdsApiImpl(absl::string_view filter_chain_name, FilterChainUpdateCallbacks& callbacks)
     : filter_chain_name_(filter_chain_name), callbacks_(callbacks),
       init_target_(absl::StrCat("FCDS init ", filter_chain_name_), [] {}) {}
 
